@@ -14,6 +14,7 @@ token_specification = [
     ('MISMATCH',   r'.'),
 ]
 
+
 tok_regex = '|'.join('(?P<%s>%s)' % pair for pair in token_specification)
 
 def lexical_analyzer(code):
@@ -38,8 +39,8 @@ class Parser:
     def __init__(self, tokens):
         self.tokens = tokens
         self.pos = 0
-        self.symbols = {}   # Symbol table
-        self.tac = []       # Intermediate code
+        self.symbols = {}  
+        self.tac = []      
 
     def current_token(self):
         if self.pos < len(self.tokens):
@@ -162,24 +163,24 @@ if __name__ == "__main__":
     print(code)
 
     try:
-        # Phase 1: Lexer
+      
         print_header("PHASE 1: LEXICAL ANALYSIS")
         tokens = lexical_analyzer(code)
         for t in tokens:
             print(f"Token: {t[0]:<12} | Lexeme: '{t[1]}'")
         print(f"\n[OK] Generated {len(tokens)} tokens.")
 
-        # Phase 2 & 3: Parser + Semantic
+        
         print_header("PHASE 2 & 3: SYNTAX AND SEMANTIC ANALYSIS")
         parser = Parser(tokens)
         parser.program()
 
-        # Phase 4: Intermediate Code
+       
         print_header("PHASE 4: INTERMEDIATE CODE GENERATION (3AC)")
         for i, line in enumerate(parser.tac, 1):
             print(f"({i})  {line}")
 
-        # Phase 5: Optimization
+        
         print_header("PHASE 5: CODE OPTIMIZATION")
         opt = optimize(parser.tac)
         if parser.tac == opt:
